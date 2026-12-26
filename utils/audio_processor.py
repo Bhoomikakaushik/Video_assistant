@@ -19,22 +19,31 @@ def download_youtube_audio(url : str) -> str:
         raise RuntimeError("FFmpeg not found. Please install FFmpeg and add it to PATH.")
 
     ydl_opts = {
-        "format": "bestaudio/best",
+    "format": "bestaudio/best",
+    "outtmpl": output_path,
+    "ffmpeg_location": ffmpeg_path,
 
-        "outtmpl": output_path,
-        "ffmpeg_location": ffmpeg_path,
-        "js_runtimes": {
-            "deno": {}
-        },
-        "postprocessors": [
-            {
-                "key": "FFmpegExtractAudio",
-                "preferredcodec": "wav",
-            }
-        ],
-        "noplaylist": True,
-        "quiet": True,
-    }
+    "js_runtimes": {
+        "deno": {}
+    },
+
+    "remote_components": ["ejs:github"],
+
+    "postprocessors": [
+        {
+            "key": "FFmpegExtractAudio",
+            "preferredcodec": "wav",
+        }
+    ],
+
+    "noplaylist": True,
+    "quiet": False,
+    "no_warnings": False,
+
+    "retries": 3,
+    "fragment_retries": 3,
+    "extractor_retries": 3,
+}
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
 
