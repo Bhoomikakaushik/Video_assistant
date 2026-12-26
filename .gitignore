@@ -3,3 +3,9 @@
 utils/__pycache__/
 utils/downloads/
 downloads/
+core/__pycache__/
+vector_db/
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class

@@ -42,13 +42,15 @@ def build_rag_chain(transcript : str):
     # LCEL rag pipeline
 
     rag_chain = (
-        {
-            "context" : retriever | RunnableLambda(format_docs),
-            "question" : RunnablePassthrough()
-        } 
-        | prompt | StrOutputParser()
-    )
-
+    {
+        "context": retriever | RunnableLambda(format_docs),
+        "question": RunnablePassthrough()
+    }
+    | prompt
+    | RunnableLambda(lambda prompt_value: prompt_value.to_messages())
+    | llm
+    | StrOutputParser()
+)
     return rag_chain
 
 def load_rag_chain():
